@@ -1,0 +1,93 @@
+# BD2项目 - 系统设置
+
+# 系统基本信息
+system:
+  name: "BD2猎头自动化系统"
+  version: "1.0.0"
+  environment: "development"  # development/production
+  debug: true
+
+# 执行时间配置
+scheduler:
+  daily_execution_time: "09:00"  # 每日执行时间
+  timezone: "Asia/Shanghai"  # 时区
+  retry_on_failure: true  # 失败重试
+  max_retries: 3  # 最大重试次数
+  retry_delay: 300  # 重试延迟（秒）
+
+# 日志配置
+logging:
+  level: "INFO"  # DEBUG/INFO/WARNING/ERROR
+  file_path: "data/logs/bd2.log"
+  max_file_size: "10MB"  # 单个日志文件最大大小
+  backup_count: 5  # 保留的日志文件数量
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# 数据库配置
+database:
+  type: "sqlite"  # sqlite/mysql/postgresql
+  path: "data/bd2.db"  # SQLite数据库路径
+  echo: false  # 是否输出SQL语句
+  pool_size: 5  # 连接池大小
+  max_overflow: 10  # 最大溢出连接数
+
+# 数据保留策略
+data_retention:
+  raw_data_days: 7  # 原始数据保留天数
+  processed_data_days: 30  # 处理数据保留天数
+  logs_days: 90  # 日志保留天数
+  backup_enabled: true  # 是否启用备份
+  backup_path: "data/backups"  # 备份路径
+
+# 飞书集成配置
+feishu_integration:
+  enabled: true  # 是否启用飞书集成
+  webhook_url: "待补充"  # 飞书Webhook地址
+  notify_on_success: true  # 成功时通知
+  notify_on_failure: true  # 失败时通知
+  daily_report: true  # 发送日报
+  report_time: "10:00"  # 日报发送时间
+
+# 性能配置
+performance:
+  max_concurrent_requests: 5  # 最大并发请求数
+  request_timeout: 30  # 请求超时时间（秒）
+  cache_enabled: true  # 是否启用缓存
+  cache_ttl: 3600  # 缓存有效期（秒）
+
+# 安全配置
+security:
+  encrypt_sensitive_data: true  # 加密敏感数据
+  api_key_rotation_days: 30  # API密钥轮换天数
+  rate_limiting: true  # 启用速率限制
+  max_requests_per_minute: 60  # 每分钟最大请求数
+
+# 监控配置
+monitoring:
+  health_check_enabled: true  # 启用健康检查
+  health_check_interval: 300  # 健康检查间隔（秒）
+  alert_on_high_cpu: true  # CPU使用率高时告警
+  cpu_threshold: 80  # CPU阈值（百分比）
+  alert_on_high_memory: true  # 内存使用率高时告警
+  memory_threshold: 80  # 内存阈值（百分比）
+
+# 测试配置
+testing:
+  test_mode: false  # 测试模式
+  mock_data: true  # 使用模拟数据
+  skip_external_calls: false  # 跳过外部调用
+  test_email_recipient: "待补充"  # 测试邮件收件人
+
+# 备份配置
+backup:
+  enabled: true  # 启用备份
+  schedule: "daily"  # 备份频率：daily/weekly/monthly
+  backup_time: "02:00"  # 备份时间
+  keep_backups: 7  # 保留备份数量
+  compress_backups: true  # 压缩备份
+
+# 更新配置
+update:
+  auto_check_updates: true  # 自动检查更新
+  check_interval_days: 7  # 检查间隔天数
+  notify_on_update: true  # 有更新时通知

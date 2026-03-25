@@ -1,0 +1,111 @@
+# BD2项目 - 邮件配置
+
+# SMTP服务器配置
+smtp_server:
+  host: "待补充"  # SMTP服务器地址
+  port: 587  # 端口号（587 for TLS, 465 for SSL）
+  use_tls: true  # 是否使用TLS
+  use_ssl: false  # 是否使用SSL
+
+# 发件人配置
+sender:
+  email: "待补充"  # 发件人邮箱
+  name: "王桢"  # 发件人姓名
+  password: "待补充"  # 邮箱密码或授权码
+
+# 邮件发送配置
+sending_config:
+  daily_limit: 100  # 每日发送上限
+  batch_size: 10  # 每批发送数量
+  delay_between_batches: 60  # 批次间隔（秒）
+  test_mode: true  # 测试模式（不实际发送）
+
+# 邮件模板配置
+templates:
+  # 投资机构模板
+  investment_template:
+    subject: "关于医疗健康投资人才合作的探讨"
+    body: |
+      尊敬的{contact_name}您好，
+
+      我是{company_name}的{your_name}，专注于医疗健康领域的投资人才服务。
+
+      注意到贵机构正在招聘{position}，我们在该领域有丰富的候选人资源，包括：
+      - 医疗健康投资专家
+      - 生物医药行业研究员
+      - 医疗器械市场专家
+
+      如有合作意向，欢迎随时联系。
+
+      祝好，
+      {your_name}
+      {company_name}
+      {contact_info}
+
+  # 医疗企业模板
+  medical_company_template:
+    subject: "医疗健康领域高级人才推荐"
+    body: |
+      尊敬的{contact_name}您好，
+
+      我是{company_name}的{your_name}，专注于医疗健康领域的高级人才寻访。
+
+      看到贵公司正在招聘{position}，我们有以下匹配的候选人：
+      - {candidate_1}
+      - {candidate_2}
+      - {candidate_3}
+
+      如需详细简历或安排面试，请随时联系。
+
+      祝工作顺利，
+      {your_name}
+      {company_name}
+      {contact_info}
+
+  # 通用模板
+  general_template:
+    subject: "人才合作机会探讨"
+    body: |
+      尊敬的{contact_name}您好，
+
+      我是{company_name}的{your_name}，专注于{industry}领域的人才服务。
+
+      注意到贵公司有相关招聘需求，我们在该领域积累了丰富的高质量候选人资源。
+
+      期待有机会为贵公司的人才战略提供支持。
+
+      祝好，
+      {your_name}
+      {company_name}
+      {contact_info}
+
+# 模板变量映射
+template_variables:
+  company_name: "待补充"  # 公司名称
+  your_name: "王桢"  # 你的姓名
+  contact_info: "待补充"  # 联系方式
+  industry: "医疗健康"  # 行业领域
+
+# 邮件跟踪配置
+tracking_config:
+  track_opens: true  # 是否跟踪邮件打开
+  track_clicks: false  # 是否跟踪链接点击
+  tracking_pixel: true  # 是否使用跟踪像素
+
+# 回复处理配置
+reply_handling:
+  auto_reply: false  # 是否自动回复
+  reply_template: "待补充"  # 自动回复模板
+  forward_to: "待补充"  # 回复转发到
+
+# 黑名单配置
+blacklist:
+  domains: []  # 域名黑名单
+  emails: []  # 邮箱黑名单
+  companies: []  # 公司黑名单
+
+# 邮件发送统计
+statistics:
+  keep_days: 30  # 统计数据保留天数
+  daily_report: true  # 是否生成日报
+  weekly_report: true  # 是否生成周报

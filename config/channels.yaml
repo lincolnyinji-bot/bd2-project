@@ -1,0 +1,105 @@
+# BD2项目 - 数据采集渠道配置
+
+# 地点优先级配置
+# 数字越大优先级越高（深圳3 > 上海2 > 北京1）
+location_priority:
+  - name: 深圳
+    priority: 3
+    keywords: ["深圳", "SZ", "Shenzhen"]
+  - name: 上海
+    priority: 2
+    keywords: ["上海", "SH", "Shanghai"]
+  - name: 北京
+    priority: 1
+    keywords: ["北京", "BJ", "Beijing"]
+
+# 微信公众号配置
+wechat_public_accounts:
+  - name: "医疗健康投资"
+    url: "待补充"
+    category: "医疗健康"
+    active: true
+  - name: "VC/PE招聘"
+    url: "待补充"
+    category: "投资机构"
+    active: true
+  - name: "生物医药招聘"
+    url: "待补充"
+    category: "生物医药"
+    active: true
+
+# 投资机构官网配置
+investment_websites:
+  - name: "红杉资本"
+    url: "https://www.sequoiacap.com/china/"
+    category: "VC"
+    active: true
+  - name: "高瓴资本"
+    url: "https://www.hillhousecap.com/"
+    category: "PE"
+    active: true
+  - name: "启明创投"
+    url: "https://www.qimingvc.com/"
+    category: "VC"
+    active: true
+
+# 招聘平台配置
+recruitment_platforms:
+  - name: "猎聘"
+    base_url: "https://www.liepin.com"
+    search_api: "待补充"
+    active: true
+  - name: "BOSS直聘"
+    base_url: "https://www.zhipin.com"
+    search_api: "待补充"
+    active: true
+  - name: "智联招聘"
+    base_url: "https://www.zhaopin.com"
+    search_api: "待补充"
+    active: true
+
+# 渠道方识别关键词（用于过滤猎头公司）
+channel_keywords:
+  - "猎头"
+  - "人力资源"
+  - "人才服务"
+  - "招聘服务"
+  - "RPO"
+  - "外包"
+  - "中介"
+  - "咨询"
+
+# 目标行业关键词
+target_industries:
+  - "医疗健康"
+  - "生物医药"
+  - "医疗器械"
+  - "医疗服务"
+  - "数字健康"
+  - "生命科学"
+  - "脑科学"
+  - "神经科学"
+
+# 目标职位关键词
+target_positions:
+  - "投资经理"
+  - "投资总监"
+  - "合伙人"
+  - "基金"
+  - "VC"
+  - "PE"
+  - "风险投资"
+  - "私募股权"
+
+# 请求配置
+request_config:
+  timeout: 30  # 请求超时时间（秒）
+  retry_times: 3  # 重试次数
+  delay_between_requests: 2  # 请求间隔（秒）
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+
+# 数据采集频率
+collection_frequency:
+  daily: true  # 每日执行
+  execution_time: "09:00"  # 执行时间
+  weekend_collection: false  # 周末是否采集
